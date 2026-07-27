@@ -6,6 +6,12 @@ Although the app currently uses dummy/mock data, it has been designed to closely
 
 With the integration of real backend APIs and authentication services, the application is production-ready and can be prepared for App Store release with minimal changes.
 
+Login Credentials
+email:- ravi@gmail.com
+password:- 123456
+
+
+
 ✨ Features
 📱 Modern SwiftUI-based user interface
 🏗️ MVVM Architecture
