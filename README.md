@@ -10,6 +10,12 @@ Login Credentials
 email:- ravi@gmail.com
 password:- 123456
 
+<img width="1179" height="2556" alt="Simulator Screenshot - iPhone 15 - 2026-07-28 at 10 44 28" src="https://github.com/user-attachments/assets/4fbcb468-f908-4ce4-a7f6-ce6fdf4e3373" />
+<img width="1179" height="2556" alt="Simulator Screenshot - iPhone 15 - 2026-07-28 at 10 44 13" src="https://github.com/user-attachments/assets/7e58706f-a709-4197-9fce-c76b37c586a3" />
+<img width="1179" height="2556" alt="Simulator Screenshot - iPhone 15 - 2026-07-28 at 10 44 10" src="https://github.com/user-attachments/assets/792c82b9-ed86-47a9-9877-4f53ec6c9625" />
+<img width="1179" height="2556" alt="Simulator Screenshot - iPhone 15 - 2026-07-28 at 10 44 08" src="https://github.com/user-attachments/assets/8b2abdc2-8f3c-4af6-9f95-e3427e45adbf" />
+<img width="1179" height="2556" alt="Simulator Screenshot - iPhone 15 - 2026-07-28 at 10 44 03" src="https://github.com/user-attachments/assets/6a4e7195-e4c3-4efb-be06-08e2aa1fab65" />
+<img width="1179" height="2556" alt="Simulator Screenshot - iPhone 15 - 2026-07-28 at 10 43 51" src="https://github.com/user-attachments/assets/18218b15-1461-4231-b83e-17afed99dc12" />
 
 
 ✨ Features
