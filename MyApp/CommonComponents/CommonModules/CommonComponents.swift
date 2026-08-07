@@ -140,7 +140,15 @@ struct SignupCard: View {
                     systemImage: "phone.fill",
                     placeholder: "Mobile No",
                     text: $phoneNumber
-                )
+                ).keyboardType(.numberPad)
+                    .onChange(of: phoneNumber) { _, newValue in
+
+                        // Keep only numbers
+                        let numbersOnly = newValue.filter(\.isNumber)
+
+                        // Limit to 10 digits
+                        phoneNumber = String(numbersOnly.prefix(10))
+                    }
                 .textInputAutocapitalization(.never)
                 .autocorrectionDisabled()
                 .keyboardType(.numberPad)

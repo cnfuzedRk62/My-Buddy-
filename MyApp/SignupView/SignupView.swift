@@ -28,12 +28,25 @@ struct SignupView: View {
                     .padding(.top)
                     LogoHeader(title: welcomeTitle, subtitle: subTitle)
                     SignupCard(firstName: $signupViewModel.firstName, lastName: $signupViewModel.lastName, phoneNumber: $signupViewModel.phone, email: $signupViewModel.email, password: $signupViewModel.password, isLoading: signupViewModel.isLoading) {
-                        print("Done")
+                        if signupViewModel.validatePage(){
+                            Task{
+                                let success =   await signupViewModel.SignupApi()
+                                if success{
+                                    self.dismiss()
+                                }
+                            }
+
+                        }
                     }
                 }
 
             } .scrollDismissesKeyboard(.interactively)
+            
         }
+        .errorToast(
+            isShowing: $signupViewModel.showErrorToast,
+            message: signupViewModel.message
+        )
     }
 }
 
