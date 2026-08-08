@@ -7,6 +7,8 @@
 
 import Foundation
 import Combine
+
+@MainActor
 class LoginViewModel: ObservableObject {
     
     @Published var email: String = ""
@@ -22,7 +24,7 @@ class LoginViewModel: ObservableObject {
         self.service = service
     }
     
-    func loadApi() async -> Bool{
+    func login() async -> Bool{
         guard !email.isEmpty, !password.isEmpty else {
             return false
         }
@@ -31,14 +33,13 @@ class LoginViewModel: ObservableObject {
         defer { isLoading = false }
         
         do {
-            isLoading = true
-            try await Task.sleep(nanoseconds: 10000)
-            let reslut = try await service.loginApi(email: email, password: password)
+            try await Task.sleep(for: .milliseconds(10))
+            let reslut = try await service.login(email: email, password: password)
             if reslut {
                 showSuccessAlert = true
                 return true
               }
-        }catch let error as error {
+        }catch let error as ServiceError {
             
             switch error {
             case .invalidCredentials:

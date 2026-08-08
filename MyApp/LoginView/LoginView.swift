@@ -28,7 +28,7 @@ struct LoginView: View {
                         password: $viewModel.password,
                         isLoading: viewModel.isLoading,
                         onLogin: { Task {
-                           let success = await viewModel.loadApi()
+                           let success = await viewModel.login()
                             if success {
                                 isLoggedIn = true
                             }
@@ -71,3 +71,4 @@ struct LoginView: View {
       
     }
 }
+

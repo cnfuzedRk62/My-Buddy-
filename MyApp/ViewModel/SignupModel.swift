@@ -8,6 +8,7 @@
 import Foundation
 import Combine
 
+@MainActor
 final class SignupModel: ObservableObject {
     @Published var firstName: String = ""
     @Published var lastName: String = ""
@@ -15,11 +16,16 @@ final class SignupModel: ObservableObject {
     @Published var email: String = ""
     @Published var password: String = ""
     @Published var isLoading: Bool = false
-    @Published var message : String = ""
+    @Published var message: String = ""
     @Published var showErrorToast = false
-    private let service : SignupProtocol
-    init(service : SignupProtocol = Service()) {
+    private let service: SignupProtocol
+    init(service: SignupProtocol) {
         self.service = service
+    }
+    
+    /// Creates a SignupModel with a default Service on the main actor to avoid actor-isolation warnings.
+    static func makeDefault() -> SignupModel {
+        SignupModel(service: Service())
     }
 
     func validatePage() -> Bool {
@@ -38,35 +44,36 @@ final class SignupModel: ObservableObject {
         }
     }
 
-    func SignupApi() async -> Bool{
+    func signup() async -> Bool {
+        isLoading = true
+        let startTime = Date()
 
-           isLoading = true
-            let startTime = Date()
-            defer {
-                isLoading = false
-            }
-
-        do{
-
-            let result = try await service.signupAPi(firstName: firstName, lastName: lastName, phoneNo: phone, email: email, password: password)
-            // Ensure loader is visible for at least 2 seconds
+        do {
+            let result = try await service.signup(firstName: firstName, lastName: lastName, phone: phone, email: email, password: password)
+            
             let elapsed = Date().timeIntervalSince(startTime)
-            let remaining = max(0, 2.0 - elapsed)
-
+            let remaining = max(0, 0.6 - elapsed)
             if remaining > 0 {
-                try await Task.sleep(for: .seconds(remaining))
+                try? await Task.sleep(for: .seconds(remaining))
             }
 
-             showErrorToast = true
-             message = "Signup Success"
-             try await Task.sleep(for: .seconds(1))
-             return result
+            message = "Signup Success"
+            showErrorToast = true
+            try? await Task.sleep(for: .seconds(1))
+            isLoading = false
+            return result
         }
         catch {
+            let elapsed = Date().timeIntervalSince(startTime)
+            let remaining = max(0, 0.6 - elapsed)
+            if remaining > 0 {
+                try? await Task.sleep(for: .seconds(remaining))
+            }
+            message = error.localizedDescription
             showErrorToast = true
-            message = "Something went Wrong"
+            isLoading = false
             return false
-
-      }
+        }
     }
 }
+

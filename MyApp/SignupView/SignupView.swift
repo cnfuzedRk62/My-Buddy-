@@ -11,7 +11,7 @@ struct SignupView: View {
     private let welcomeTitle = "Welcome"
     private let subTitle = "Please signup to continue."
     @Environment(\.dismiss) var dismiss
-    @StateObject var signupViewModel = SignupModel()
+    @StateObject var signupViewModel = SignupModel(service: Service())
     var body: some View {
         
         ZStack {
@@ -19,7 +19,7 @@ struct SignupView: View {
             ScrollView{
                 VStack(spacing : Layout.spacingXL) {
                     HStack {
-                        cancelButton {
+                        CancelButton {
                             dismiss()
                         }
                         Spacer()
@@ -30,7 +30,7 @@ struct SignupView: View {
                     SignupCard(firstName: $signupViewModel.firstName, lastName: $signupViewModel.lastName, phoneNumber: $signupViewModel.phone, email: $signupViewModel.email, password: $signupViewModel.password, isLoading: signupViewModel.isLoading) {
                         if signupViewModel.validatePage(){
                             Task{
-                                let success =   await signupViewModel.SignupApi()
+                                let success = await signupViewModel.signup()
                                 if success{
                                     self.dismiss()
                                 }
