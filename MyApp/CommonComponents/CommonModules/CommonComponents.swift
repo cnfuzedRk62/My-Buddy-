@@ -21,7 +21,7 @@ import SwiftUI
     }
 }
 
-struct cancelButton : View {
+struct CancelButton: View {
     let action: () -> Void
     var body: some View {
         Button {
@@ -39,8 +39,8 @@ struct cancelButton : View {
 }
 
  struct LogoHeader: View {
-      var title : String
-      var subtitle : String
+      var title: String
+      var subtitle: String
     var body: some View {
         VStack(spacing: Layout.spacingS) {
             Image(systemName: "person.crop.circle.fill")
@@ -140,18 +140,18 @@ struct SignupCard: View {
                     systemImage: "phone.fill",
                     placeholder: "Mobile No",
                     text: $phoneNumber
-                ).keyboardType(.numberPad)
-                    .onChange(of: phoneNumber) { _, newValue in
+                )
+                .keyboardType(.numberPad)
+                .onChange(of: phoneNumber) { _, newValue in
 
-                        // Keep only numbers
-                        let numbersOnly = newValue.filter(\.isNumber)
+                    // Keep only numbers
+                    let numbersOnly = newValue.filter(\.isNumber)
 
-                        // Limit to 10 digits
-                        phoneNumber = String(numbersOnly.prefix(10))
-                    }
+                    // Limit to 10 digits
+                    phoneNumber = String(numbersOnly.prefix(10))
+                }
                 .textInputAutocapitalization(.never)
                 .autocorrectionDisabled()
-                .keyboardType(.numberPad)
                 .textContentType(.telephoneNumber)
                 .accessibilityLabel("Mobile")
                 
@@ -374,5 +374,3 @@ struct ConfirmationAlertModifier: ViewModifier {
 
 
   
-
-
